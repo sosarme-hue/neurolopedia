@@ -1,0 +1,43 @@
+/* Exámenes tipo test · estilos reutilizables (usan las variables de color de cada web, con valores de reserva) */
+#ex-app{scroll-margin-top:80px}
+.ex-setup,.ex-run,.ex-res{background:var(--card,#fff);border:1px solid var(--line,#d5dde0);border-radius:12px;padding:18px 18px 8px;max-width:760px}
+.ex-setup h2,.ex-res h2{margin:0 0 10px;font-size:22px}
+.ex-lab{margin:14px 0 6px;font:600 13px var(--sans,system-ui);text-transform:uppercase;letter-spacing:.06em;color:var(--mute,#5b6b72)}
+.ex-hint{color:var(--mute,#5b6b72);font-size:15px;margin:14px 0 4px}
+.ex-run{padding-bottom:18px}
+.ex-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;font-size:14px;color:var(--mute,#5b6b72)}
+.ex-meta span:first-child{margin-right:auto;font-weight:600}
+.ex-run .opts button{display:flex;gap:10px;align-items:flex-start;line-height:1.35}
+.ex-run .opts button.sel{border-color:var(--accent,#0b6670);background:var(--soft,#e2f0f1);box-shadow:inset 0 0 0 1px var(--accent,#0b6670)}
+.ex-l{flex:0 0 auto;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line,#d5dde0);font-size:13px}
+.ex-fb{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.5}
+.ex-fb.good{background:var(--okbg,#e2f3ea)}
+.ex-fb.bad{background:var(--kobg,#f8e6e1)}
+.ex-link{display:inline-block;margin-top:4px;font-weight:600}
+.ex-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ex-nav .ex-quit{margin-left:auto;background:none;border-color:transparent;color:var(--mute,#5b6b72)}
+.ex-score{font:600 20px var(--sans,system-ui);margin:0 0 8px}
+.ex-score b{font:700 40px var(--serif,Georgia,serif);color:var(--accent,#0b6670)}
+.ex-band{font-size:17px;font-weight:600;margin:4px 0}
+.ex-small{color:var(--mute,#5b6b72);font-size:14px}
+.ex-by{margin:8px 0 4px;max-width:480px}
+.ex-wrong{padding-left:20px}
+.ex-wrong li{margin:0 0 16px}
+.ex-wq{font-weight:600;margin:0 0 4px}
+.ex-ans{margin:0 0 2px;font-size:15px}
+.ex-ans.good::before{content:"✓ ";color:#2f8a63;font-weight:700}
+.ex-ans.bad::before{content:"✗ ";color:#b5523b;font-weight:700}
+.ex-note{margin-top:14px;font-size:14px;color:var(--mute,#5b6b72);max-width:760px}
+/* banco de preguntas */
+.bank-toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.bank-toc a{border:1px solid var(--line,#d5dde0);border-radius:20px;padding:4px 12px;font-size:14px;text-decoration:none;background:var(--card,#fff)}
+.bank h2{margin-top:34px}
+.bank ol.bq{padding-left:22px}
+.bank ol.bq>li{margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line,#d5dde0)}
+.bank .q{font-weight:600;margin:0 0 6px}
+.bank .q .pill{margin-left:6px;font-weight:400}
+.bank ol.op{list-style:upper-alpha;margin:0 0 6px;padding-left:22px}
+.bank details summary{cursor:pointer;color:var(--accent,#0b6670);font-weight:600;font-size:15px}
+.bank details p{margin:6px 0 0}
+@media (max-width:600px){.ex-setup,.ex-run,.ex-res{padding:14px 12px 6px}.ex-nav .ex-quit{margin-left:0}}
+@media print{#ex-app,.bank details summary{display:none}.bank details{display:block}.bank details>*{display:block}}
