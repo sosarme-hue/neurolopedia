@@ -578,3 +578,7 @@ a.card.person:hover .cimg img{transform:none}
   .heroimgs.solo img{object-fit:cover;object-position:center top!important}
   .heroimgs.solo .visual:first-child{border-radius:14px}
 }
+
+/* Logotipo destacado en la cabecera */
+.brand{gap:12px;font-size:23px}.brand .sym{width:48px;height:48px;border:0;flex:0 0 48px}.brand .sym img{width:48px!important;height:48px!important}
+@media (max-width:600px){.brand{gap:9px;font-size:20px}.brand .sym{width:38px;height:38px;flex-basis:38px}.brand .sym img{width:38px!important;height:38px!important}}
