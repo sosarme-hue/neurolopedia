@@ -5,11 +5,13 @@
 <url><loc>https://neurolopedia.com/aviso-legal/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/blog/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/cerebro-y-mente/</loc><lastmod>2026-11-26</lastmod></url>
+<url><loc>https://neurolopedia.com/congresos/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/cookies/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/cuidar-el-cerebro/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/diagnostico/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/enfermedades/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/enfoque-editorial/</loc><lastmod>2026-11-26</lastmod></url>
+<url><loc>https://neurolopedia.com/examenes/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/fuentes/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/glosario/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/historia/</loc><lastmod>2026-11-26</lastmod></url>
@@ -43,6 +45,7 @@
 <url><loc>https://neurolopedia.com/blog/cajal-la-foto-de-la-portada/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/blog/catorce-factores-para-proteger-la-memoria/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/blog/dia-mundial-del-ictus/</loc><lastmod>2026-11-26</lastmod></url>
+<url><loc>https://neurolopedia.com/blog/se-me-duermen-las-manos-por-la-noche/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/cerebro-y-mente/consciencia/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/cerebro-y-mente/desarrollo-del-cerebro/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/cerebro-y-mente/dolor/</loc><lastmod>2026-11-26</lastmod></url>
@@ -137,6 +140,7 @@
 <url><loc>https://neurolopedia.com/enfermedades/trombosis-venosa-cerebral/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/enfermedades/tumores-cerebrales/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/enfermedades/vertigo/</loc><lastmod>2026-11-26</lastmod></url>
+<url><loc>https://neurolopedia.com/examenes/banco/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/personajes/alan-hodgkin-y-andrew-huxley/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/personajes/alexander-luria/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/personajes/alois-alzheimer/</loc><lastmod>2026-11-26</lastmod></url>
@@ -206,9 +210,11 @@
 <url><loc>https://neurolopedia.com/en/brain-and-mind/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/en/brain-health/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/en/conditions/</loc><lastmod>2026-11-26</lastmod></url>
+<url><loc>https://neurolopedia.com/en/congresses/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/en/cookies/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/en/diagnosis/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/en/editorial-approach/</loc><lastmod>2026-11-26</lastmod></url>
+<url><loc>https://neurolopedia.com/en/exams/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/en/faq/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/en/legal-notice/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/en/people/</loc><lastmod>2026-11-26</lastmod></url>
@@ -327,6 +333,7 @@
 <url><loc>https://neurolopedia.com/en/diagnosis/lumbar-puncture/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/en/diagnosis/neurological-examination/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/en/diagnosis/pet-spect-and-datscan/</loc><lastmod>2026-11-26</lastmod></url>
+<url><loc>https://neurolopedia.com/en/exams/question-bank/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/en/faq/can-epilepsy-be-cured/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/en/faq/dizziness-or-vertigo/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/en/faq/how-to-recognise-a-stroke/</loc><lastmod>2026-11-26</lastmod></url>
@@ -390,10 +397,4 @@
 <url><loc>https://neurolopedia.com/en/treatments/treatment-of-neuropathic-pain/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/en/treatments/treatment-of-spasticity/</loc><lastmod>2026-11-26</lastmod></url>
 <url><loc>https://neurolopedia.com/en/treatments/treatment-of-vertigo/</loc><lastmod>2026-11-26</lastmod></url>
-<url><loc>https://neurolopedia.com/examenes/</loc><lastmod>2026-11-29</lastmod></url>
-<url><loc>https://neurolopedia.com/examenes/banco/</loc><lastmod>2026-11-29</lastmod></url>
-<url><loc>https://neurolopedia.com/en/exams/</loc><lastmod>2026-11-29</lastmod></url>
-<url><loc>https://neurolopedia.com/en/exams/question-bank/</loc><lastmod>2026-11-29</lastmod></url>
-<url><loc>https://neurolopedia.com/congresos/</loc><lastmod>2026-11-30</lastmod></url>
-<url><loc>https://neurolopedia.com/en/congresses/</loc><lastmod>2026-11-30</lastmod></url>
 </urlset>
