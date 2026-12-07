@@ -582,3 +582,30 @@ a.card.person:hover .cimg img{transform:none}
 /* Logotipo destacado en la cabecera */
 .brand{gap:12px;font-size:23px}.brand .sym{width:48px;height:48px;border:0;flex:0 0 48px}.brand .sym img{width:48px!important;height:48px!important}
 @media (max-width:600px){.brand{gap:9px;font-size:20px}.brand .sym{width:38px;height:38px;flex-basis:38px}.brand .sym img{width:38px!important;height:38px!important}}
+
+/* organo-portada v1 */
+.organ{min-width:0;display:flex;flex-direction:column;gap:10px}
+.organ-fig{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 28px rgba(18,54,66,.10)}
+.organ-img{position:relative;background:radial-gradient(120% 90% at 50% 35%,#ffffff 55%,#eef5f8);padding:10px 8px 2px}
+.organ-img img{display:block;width:100%;height:auto}
+.organ-ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:6px 10px 10px;background:#fff}
+.organ-ctl button,.organ-zoom-bar button{font:600 13.5px var(--sans,system-ui);min-height:36px;padding:4px 12px;border-radius:8px;border:1.5px solid #076e87;background:#fff;color:#076e87;cursor:pointer}
+.organ-ctl button[aria-pressed="true"]{background:#076e87;color:#fff}
+.organ-fig figcaption{background:var(--dark);color:var(--darkink);padding:14px 16px 12px;font-size:14.5px;line-height:1.5}
+.organ-fig figcaption .eyebrow{color:var(--gold);display:block;margin-bottom:2px}
+:root .organ-fig figcaption .eyebrow{color:#f0a9be}
+.organ-fig figcaption strong{display:block;font-size:16.5px;color:#fff;margin-bottom:4px}
+.organ-fig figcaption p{margin:0 0 8px;color:var(--darkink)}
+.organ-links{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.organ-links a{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;font-size:13px;font-weight:600}
+.organ-links a:hover,.organ-links a:focus-visible{background:rgba(255,255,255,.22)}
+.organ-cred{font-size:11.5px;color:var(--darkmute);margin:0}
+.organ-cred a{color:var(--darkmute)}
+.organ-zoom{width:min(96vw,1100px);max-height:96vh;padding:0;border:0;border-radius:12px;background:#fff;overflow:auto}
+.organ-zoom::backdrop{background:rgba(10,20,32,.78)}
+.organ-zoom-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;background:var(--dark);color:#fff;position:sticky;top:0}
+.organ-zoom-bar span{font-weight:700;margin-right:auto}
+.organ-zoom-bar a{color:#f0a9be;font-weight:600}
+.organ-zoom img{display:block;width:100%;min-width:880px;height:auto;padding:10px}
+@media (min-width:901px){.hero:has(.organ){grid-template-columns:1fr 1.05fr;gap:30px}}
+@media (max-width:900px){.organ-fig figcaption{font-size:14px}}
