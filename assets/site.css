@@ -588,7 +588,7 @@ a.card.person:hover .cimg img{transform:none}
 .organ-fig{margin:0;display:flex;flex-direction:column;gap:14px}
 .organ-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 28px rgba(18,54,66,.10)}
 .organ-img{position:relative;background:radial-gradient(120% 90% at 50% 35%,#ffffff 55%,#eef5f8);padding:10px 8px 2px}
-.organ-img img{display:block;width:100%;height:auto}
+.organ-img img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain}
 .organ-ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:6px 10px 10px;background:#fff}
 .organ-ctl button,.organ-zoom-bar button{font:600 13.5px var(--sans,system-ui);min-height:36px;padding:4px 12px;border-radius:8px;border:1.5px solid #076e87;background:#fff;color:#076e87;cursor:pointer}
 .organ-ctl button[aria-pressed="true"]{background:#076e87;color:#fff}
