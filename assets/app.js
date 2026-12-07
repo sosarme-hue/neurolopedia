@@ -343,7 +343,7 @@
     b.title = T("Lectura accesible", "Accessible reading");
     var lang = hd.querySelector(".lang"); hd.insertBefore(b, lang || null);
     function over() { var e = lang || b, R = e.getBoundingClientRect().right; return R > hd.getBoundingClientRect().right + 1 || R > window.innerWidth; }
-    function fit() { b.classList.remove("compact"); H.classList.remove("lacc-tight"); if (over()) { b.classList.add("compact"); if (over()) H.classList.add("lacc-tight"); } }
+    function fit() { b.classList.remove("compact"); H.classList.remove("lacc-tight", "lacc-tight2"); if (over()) { b.classList.add("compact"); if (over()) { H.classList.add("lacc-tight"); if (over()) H.classList.add("lacc-tight2"); } } }
     fit(); window.addEventListener("resize", fit); if (d.fonts && d.fonts.ready) d.fonts.ready.then(fit);
     function tg(k, ic, a, s) { return '<button type="button" class="lacc-t2" data-k="' + k + '" aria-pressed="false"><span class="ic" aria-hidden="true">' + ic + '</span><span class="tx">' + a + "<small>" + s + '</small></span><span class="lacc-sw" aria-hidden="true"></span></button>'; }
     var p = d.createElement("div"); p.className = "lacc-p"; p.id = "lacc-p"; p.hidden = true; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", T("Lectura accesible", "Accessible reading"));

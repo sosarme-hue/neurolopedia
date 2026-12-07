@@ -588,7 +588,7 @@ a.card.person:hover .cimg img{transform:none}
 .organ-fig{margin:0;display:flex;flex-direction:column;gap:14px}
 .organ-card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 28px rgba(18,54,66,.10)}
 .organ-img{position:relative;background:radial-gradient(120% 90% at 50% 35%,#ffffff 55%,#eef5f8);padding:10px 8px 2px}
-.organ-img img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain}
+.organ-img img{display:block;width:100%;height:auto;max-height:var(--omh,620px);object-fit:contain;margin:0 auto}
 .organ-ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:6px 10px 10px;background:#fff}
 .organ-ctl button,.organ-zoom-bar button{font:600 13.5px var(--sans,system-ui);min-height:36px;padding:4px 12px;border-radius:8px;border:1.5px solid #076e87;background:#fff;color:#076e87;cursor:pointer}
 .organ-ctl button[aria-pressed="true"]{background:#076e87;color:#fff}
@@ -609,6 +609,18 @@ a.card.person:hover .cimg img{transform:none}
 .organ-zoom-bar a{color:#f0a9be;font-weight:600}
 .organ-zoom img{display:block;width:100%;min-width:880px;height:auto;padding:10px}
 @media (min-width:901px){.hero:has(.organ){grid-template-columns:1fr 1.05fr;gap:30px}}
+@media (min-width:901px){
+  /* Portada: la imagen ocupa la misma altura que el bloque del título; la explicación va debajo, a lo ancho */
+  .hero>.organ,.hero>.organ>.organ-fig{display:contents}
+  .hero>div:first-child{grid-column:1;grid-row:1}
+  .hero .organ-card{grid-column:2;grid-row:1;align-self:stretch;display:flex;flex-direction:column}
+  .hero:has(>.organ){row-gap:22px}
+  .hero .organ-img{flex:1 1 auto;min-height:300px}
+  .hero .organ-img img{position:absolute;top:10px;left:8px;width:calc(100% - 16px);height:calc(100% - 12px);max-height:none}
+  .hero .organ-fig figcaption{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:4px 36px;align-items:start;padding:18px 22px 14px}
+  .hero .organ-fig figcaption>*{grid-column:1}
+  .hero .organ-fig figcaption>.organ-links{grid-column:2;grid-row:1/span 3;align-self:center}
+}
 @media (max-width:900px){.organ-fig figcaption{font-size:14px}}
 
 /* lectura-accesible v1 */
@@ -621,6 +633,7 @@ a.card.person:hover .cimg img{transform:none}
 @media (max-width:1100px){.lacc-b .lacc-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.lacc-b{padding:6px}}
 @media (max-width:420px){.lacc-b{margin:0 2px 0 0;padding:3px;box-shadow:none}.lacc-b .lacc-i{width:26px;height:26px}header.top .wrap{gap:6px}header.top .brand{font-size:17px;min-width:0}header.top .lang{padding-left:10px;padding-right:10px}header.top .burger{padding-left:10px;padding-right:10px}}
 html.lacc-tight .top .wrap{gap:8px}html.lacc-tight .menu{gap:0}html.lacc-tight .mtop,html.lacc-tight .mbtn{font-size:14.5px;padding-left:6px;padding-right:6px}
+html.lacc-tight2 .top .wrap{gap:6px}html.lacc-tight2 .mtop,html.lacc-tight2 .mbtn{font-size:13px;padding-left:4px;padding-right:4px}html.lacc-tight2 .brand{font-size:19px;gap:8px}
 .lacc-p{position:fixed;z-index:60;top:64px;right:max(12px,calc((100vw - 1240px)/2));width:min(360px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 48px rgba(10,30,40,.25);overflow:hidden;font-family:var(--sans,system-ui)}
 .lacc-p[hidden]{display:none}
 .lacc-h{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(135deg,var(--accent),var(--gold));color:#fff}
