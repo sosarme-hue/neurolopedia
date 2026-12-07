@@ -617,8 +617,10 @@ a.card.person:hover .cimg img{transform:none}
 .lacc-b:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .lacc-b .lacc-i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.22)}
 .lacc-b svg{width:17px;height:17px;fill:#fff}
+.lacc-b.compact .lacc-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.lacc-b.compact{padding:5px;margin:0 2px 0 0}
 @media (max-width:1100px){.lacc-b .lacc-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.lacc-b{padding:6px}}
 @media (max-width:420px){.lacc-b{margin:0 2px 0 0;padding:3px;box-shadow:none}.lacc-b .lacc-i{width:26px;height:26px}header.top .wrap{gap:6px}header.top .brand{font-size:17px;min-width:0}header.top .lang{padding-left:10px;padding-right:10px}header.top .burger{padding-left:10px;padding-right:10px}}
+html.lacc-tight .top .wrap{gap:8px}html.lacc-tight .menu{gap:0}html.lacc-tight .mtop,html.lacc-tight .mbtn{font-size:14.5px;padding-left:6px;padding-right:6px}
 .lacc-p{position:fixed;z-index:60;top:64px;right:max(12px,calc((100vw - 1240px)/2));width:min(360px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 48px rgba(10,30,40,.25);overflow:hidden;font-family:var(--sans,system-ui)}
 .lacc-p[hidden]{display:none}
 .lacc-h{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(135deg,var(--accent),var(--gold));color:#fff}

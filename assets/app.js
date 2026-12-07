@@ -342,6 +342,9 @@
     b.innerHTML = '<span class="lacc-i">' + ico + '</span><span class="lacc-t">' + T("Lectura accesible", "Accessible reading") + "</span>";
     b.title = T("Lectura accesible", "Accessible reading");
     var lang = hd.querySelector(".lang"); hd.insertBefore(b, lang || null);
+    function over() { var e = lang || b, R = e.getBoundingClientRect().right; return R > hd.getBoundingClientRect().right + 1 || R > window.innerWidth; }
+    function fit() { b.classList.remove("compact"); H.classList.remove("lacc-tight"); if (over()) { b.classList.add("compact"); if (over()) H.classList.add("lacc-tight"); } }
+    fit(); window.addEventListener("resize", fit); if (d.fonts && d.fonts.ready) d.fonts.ready.then(fit);
     function tg(k, ic, a, s) { return '<button type="button" class="lacc-t2" data-k="' + k + '" aria-pressed="false"><span class="ic" aria-hidden="true">' + ic + '</span><span class="tx">' + a + "<small>" + s + '</small></span><span class="lacc-sw" aria-hidden="true"></span></button>'; }
     var p = d.createElement("div"); p.className = "lacc-p"; p.id = "lacc-p"; p.hidden = true; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", T("Lectura accesible", "Accessible reading"));
     p.innerHTML = '<div class="lacc-h"><span class="lacc-i">' + ico + '</span><b>' + T("Lectura accesible", "Accessible reading") + "<small>" + T("Ajusta la web a tu manera de leer", "Adjust the site to the way you read") + '</small></b><button type="button" class="lacc-x" aria-label="' + T("Cerrar", "Close") + '">✕</button></div>' +
