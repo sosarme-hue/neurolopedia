@@ -618,6 +618,7 @@ a.card.person:hover .cimg img{transform:none}
 .lacc-b .lacc-i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.22)}
 .lacc-b svg{width:17px;height:17px;fill:#fff}
 @media (max-width:1100px){.lacc-b .lacc-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.lacc-b{padding:6px}}
+@media (max-width:420px){.lacc-b{margin:0 2px 0 0;padding:3px;box-shadow:none}.lacc-b .lacc-i{width:26px;height:26px}header.top .wrap{gap:6px}header.top .brand{font-size:17px;min-width:0}header.top .lang{padding-left:10px;padding-right:10px}header.top .burger{padding-left:10px;padding-right:10px}}
 .lacc-p{position:fixed;z-index:60;top:64px;right:max(12px,calc((100vw - 1240px)/2));width:min(360px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 48px rgba(10,30,40,.25);overflow:hidden;font-family:var(--sans,system-ui)}
 .lacc-p[hidden]{display:none}
 .lacc-h{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(135deg,var(--accent),var(--gold));color:#fff}
@@ -646,6 +647,8 @@ a.card.person:hover .cimg img{transform:none}
 .lacc-f{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-size:12.5px;color:var(--mute)}
 .lacc-f button{background:none;border:0;color:var(--accent);font:700 13.5px var(--sans,system-ui);cursor:pointer;text-decoration:underline}
 html.a-fs1 main,html.a-fs1 footer{zoom:1.12}html.a-fs2 main,html.a-fs2 footer{zoom:1.25}html.a-fs3 main,html.a-fs3 footer{zoom:1.4}
+html.a-fs1 main *,html.a-fs2 main *,html.a-fs3 main *{min-width:0;overflow-wrap:break-word}
+@media (max-width:700px){html.a-fs1 main .doors,html.a-fs2 main .doors,html.a-fs3 main .doors,html.a-fs1 main .grid,html.a-fs2 main .grid,html.a-fs3 main .grid{grid-template-columns:minmax(0,1fr)}}
 html.a-hc{--bg:#fff;--card:#fff;--soft:#eef2f6;--soft2:#f4f6f8;--ink:#000;--mute:#1d2a36;--line:#4a5a68;--accent:#00405a;--accent2:#00405a;--gold:#7a0f33;color-scheme:light}
 html.a-hc body{background:#fff;color:#000}html.a-hc .card,html.a-hc .door{border-width:2px}
 html.a-sp main{letter-spacing:.03em;word-spacing:.12em}html.a-sp main p,html.a-sp main li{line-height:1.9}
