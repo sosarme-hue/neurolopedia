@@ -302,7 +302,7 @@
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest("[data-organ-rm]") : null;
-    if (b) { try { localStorage.setItem(K, still() ? "0" : "1"); } catch (x) {} apply(); return; }
+    if (b) { try { localStorage.setItem(K, still() ? "0" : "1"); } catch (x) {} apply(); document.dispatchEvent(new Event("organ-rm")); return; }
     var z = e.target.closest ? e.target.closest("[data-organ-zoom]") : null, dz = document.getElementById("organ-zoom");
     if (z) {
       var src = still() ? z.dataset.zoomStill : z.dataset.zoom;
@@ -311,6 +311,62 @@
     }
     if (dz && (e.target === dz || (e.target.closest && e.target.closest("[data-organ-close]")))) dz.close();
   });
+  window.organApply = apply;
   if (mq && mq.addEventListener) mq.addEventListener("change", apply);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply); else apply();
+})();
+
+/* lectura-accesible v1 */
+(function () {
+  "use strict";
+  var d = document, H = d.documentElement, K = "lectura-accesible", A = {}, es = (H.lang || "es").slice(0, 2) !== "en";
+  try { A = JSON.parse(localStorage.getItem(K) || "{}"); } catch (e) {}
+  var PCT = [100, 112, 125, 140];
+  function rm() { try { return localStorage.getItem("organ-rm") === "1"; } catch (e) { return false; } }
+  function T(a, b) { return es ? a : b; }
+  function save() { try { localStorage.setItem(K, JSON.stringify(A)); } catch (e) {} }
+  function apply() {
+    H.classList.remove("a-fs1", "a-fs2", "a-fs3"); if (A.fs) H.classList.add("a-fs" + A.fs);
+    H.classList.toggle("a-hc", !!A.hc); H.classList.toggle("a-sp", !!A.sp); H.classList.toggle("a-ul", !!A.ul); H.classList.toggle("a-rm", rm());
+    var p = d.getElementById("lacc-p"); if (!p) return;
+    p.querySelector(".lacc-v").textContent = PCT[A.fs || 0] + " %";
+    [].slice.call(p.querySelectorAll(".lacc-bar i")).forEach(function (i, n) { i.className = n <= (A.fs || 0) ? "on" : ""; });
+    p.querySelector("[data-fs='-']").disabled = !A.fs; p.querySelector("[data-fs='+']").disabled = (A.fs || 0) >= 3;
+    [].slice.call(p.querySelectorAll("[data-k]")).forEach(function (b) { var k = b.dataset.k; b.setAttribute("aria-pressed", String(k === "rm" ? rm() : !!A[k])); });
+  }
+  apply();
+  function build() {
+    var hd = d.querySelector("header.top .wrap"); if (!hd || d.getElementById("lacc-p")) return;
+    var ico = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2.2"/><path d="M4 7.5c2.6.9 5.2 1.3 8 1.3s5.4-.4 8-1.3l.6 1.9c-2 .7-4.1 1.1-6.3 1.3V14l2.3 7.3-1.9.7L12 15.6 9.3 22l-1.9-.7L9.7 14v-3.3C7.5 10.5 5.4 10.1 3.4 9.4z"/></svg>';
+    var b = d.createElement("button"); b.type = "button"; b.className = "lacc-b"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "lacc-p");
+    b.innerHTML = '<span class="lacc-i">' + ico + '</span><span class="lacc-t">' + T("Lectura accesible", "Accessible reading") + "</span>";
+    b.title = T("Lectura accesible", "Accessible reading");
+    var lang = hd.querySelector(".lang"); hd.insertBefore(b, lang || null);
+    function tg(k, ic, a, s) { return '<button type="button" class="lacc-t2" data-k="' + k + '" aria-pressed="false"><span class="ic" aria-hidden="true">' + ic + '</span><span class="tx">' + a + "<small>" + s + '</small></span><span class="lacc-sw" aria-hidden="true"></span></button>'; }
+    var p = d.createElement("div"); p.className = "lacc-p"; p.id = "lacc-p"; p.hidden = true; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", T("Lectura accesible", "Accessible reading"));
+    p.innerHTML = '<div class="lacc-h"><span class="lacc-i">' + ico + '</span><b>' + T("Lectura accesible", "Accessible reading") + "<small>" + T("Ajusta la web a tu manera de leer", "Adjust the site to the way you read") + '</small></b><button type="button" class="lacc-x" aria-label="' + T("Cerrar", "Close") + '">✕</button></div>' +
+      '<div class="lacc-s"><p class="lacc-l">' + T("Tamaño del texto", "Text size") + '</p><div class="lacc-fs"><button type="button" data-fs="-" aria-label="' + T("Reducir el texto", "Smaller text") + '">A</button><span class="lacc-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lacc-v" aria-live="polite">100 %</span><button type="button" data-fs="+" aria-label="' + T("Aumentar el texto", "Larger text") + '">A</button></div></div>' +
+      '<div class="lacc-s">' + tg("hc", '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>', T("Alto contraste", "High contrast"), T("Negro sobre blanco, más nítido", "Black on white, sharper")) +
+      tg("sp", '<svg viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>', T("Texto más espaciado", "Wider spacing"), T("Más aire entre letras y líneas", "More space between letters and lines")) +
+      tg("ul", '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>', T("Subrayar enlaces", "Underline links"), T("Los enlaces se ven de un vistazo", "Spot links at a glance")) +
+      tg("rm", '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>', T("Detener animaciones", "Stop animations"), T("Imagen fija, sin movimiento", "Still images, no motion")) + "</div>" +
+      '<div class="lacc-f"><span>' + T("Se guarda en este navegador", "Saved in this browser") + '</span><button type="button" data-reset>' + T("Restablecer", "Reset") + "</button></div>";
+    d.body.appendChild(p);
+    function open(o) { p.hidden = !o; b.setAttribute("aria-expanded", String(o)); if (o) { var r = b.getBoundingClientRect(); p.style.top = Math.round(r.bottom + 10) + "px"; p.querySelector(".lacc-x").focus(); } }
+    b.addEventListener("click", function () { open(p.hidden); });
+    p.addEventListener("click", function (e) {
+      var t = e.target.closest("button"); if (!t) return;
+      if (t.classList.contains("lacc-x")) { open(false); b.focus(); return; }
+      if (t.dataset.fs) A.fs = Math.max(0, Math.min(3, (A.fs || 0) + (t.dataset.fs === "+" ? 1 : -1)));
+      else if (t.dataset.k === "rm") { try { localStorage.setItem("organ-rm", rm() ? "0" : "1"); } catch (x) {} if (window.organApply) window.organApply(); }
+      else if (t.dataset.k) A[t.dataset.k] = !A[t.dataset.k];
+      else if (t.hasAttribute("data-reset")) { A = {}; try { localStorage.removeItem("organ-rm"); } catch (x) {} if (window.organApply) window.organApply(); }
+      save(); apply();
+    });
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape" && !p.hidden) { open(false); b.focus(); } });
+    d.addEventListener("click", function (e) { if (!p.hidden && !p.contains(e.target) && !b.contains(e.target)) open(false); });
+    d.addEventListener("organ-rm", apply);
+    apply();
+  }
+  if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", build); else build();
 })();
